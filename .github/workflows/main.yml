@@ -8,12 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract ZIP
+      - name: Extract Any ZIP
         run: |
-          if [ -f "project.zip" ]; then
-            unzip -o project.zip
-            rm project.zip
-          fi
+          for file in *.zip *.ZIP; do
+            if [ -f "$file" ]; then
+              unzip -o "$file"
+              rm "$file"
+            fi
+          done
       - name: Commit extracted files
         run: |
           git config --global user.name "GitHub Action"
